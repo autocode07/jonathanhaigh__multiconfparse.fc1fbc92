@@ -1370,8 +1370,6 @@ class ConfigParser:
                 continue
             if self._ignore_config_for_source(spec, source):
                 continue
-            if not hasattr(values, spec.name):
-                setattr(values, spec.name, [])
             new_vals = getattr(new_values, spec.name)
             getattr(values, spec.name).extend(
                 (self.ValueWithPriority(v, source.priority) for v in new_vals)
