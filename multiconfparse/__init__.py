@@ -572,12 +572,6 @@ class ArgparseSource(Source):
         object returned by :meth:`argparse.ArgumentParser.parse_args`.
         """
         ns = Namespace()
-        for spec in self._config_specs:
-            if not hasattr(argparse_namespace, spec.name):
-                continue
-            values = getattr(argparse_namespace, spec.name)
-            if values:
-                setattr(ns, spec.name, values)
         self._parsed_values = ns
 
     @staticmethod
