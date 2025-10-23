@@ -535,13 +535,9 @@ class ArgparseSource(Source):
       prefixed with ``--``.
     """
 
-    def __init__(self, config_specs, priority=20):
-        super().__init__(priority=priority)
-        self._config_specs = config_specs
-        self._parsed_values = None
-
-    def parse_config(self):
-        return self._parsed_values
+    @staticmethod
+    def _config_name_to_arg_name(config_name):
+        return f"--{config_name.replace('_', '-')}"
 
     def add_configs_to_argparse_parser(self, argparse_parser):
         """
@@ -566,6 +562,14 @@ class ArgparseSource(Source):
 
             argparse_parser.add_argument(arg_name, **kwargs)
 
+    def __init__(self, config_specs, priority=20):
+        super().__init__(priority=priority)
+        self._config_specs = config_specs
+        self._parsed_values = None
+
+    def parse_config(self):
+        return self._parsed_values
+
     def notify_parsed_args(self, argparse_namespace):
         """
         Notify the :class:`ArgparseSource` of the :class:`argparse.Namespace`
@@ -579,10 +583,6 @@ class ArgparseSource(Source):
             if values:
                 setattr(ns, spec.name, values)
         self._parsed_values = ns
-
-    @staticmethod
-    def _config_name_to_arg_name(config_name):
-        return f"--{config_name.replace('_', '-')}"
 
 
 class SimpleArgparseSource(Source):
