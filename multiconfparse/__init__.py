@@ -436,7 +436,6 @@ class EnvironmentSource(Source):
 
         if none_values is None:
             none_values = [""]
-        self._none_values = none_values
         self._env_var_prefix = env_var_prefix
 
     def parse_config(self):
