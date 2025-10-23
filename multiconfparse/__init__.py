@@ -1096,7 +1096,7 @@ class StoreFalseConfigSpec(StoreConstConfigSpec):
         super().__init__(const=False, default=default, **kwargs)
 
 
-class AppendConfigSpec(ConfigSpec):
+class AppendConfigSpec():
     action = "append"
 
     def __init__(self, const=None, **kwargs):
