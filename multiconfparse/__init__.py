@@ -464,9 +464,6 @@ class EnvironmentSource(Source):
             setattr(ns, spec.name, [value])
         return ns
 
-    def _config_name_to_env_name(self, config_name):
-        return f"{self._env_var_prefix}{config_name.upper()}"
-
 
 class ArgparseSource(Source):
     """
