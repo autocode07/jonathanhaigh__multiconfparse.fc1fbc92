@@ -780,7 +780,7 @@ class JsonSource(Source):
             return json.load(fileobj)
 
 
-class ConfigSpec(abc.ABC):
+class ConfigSpec():
     """
     Abstract base class for config specifications.
 
