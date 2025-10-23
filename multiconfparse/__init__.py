@@ -536,34 +536,40 @@ class ArgparseSource(Source):
     """
 
     def __init__(self, config_specs, priority=20):
-        super().__init__(priority=priority)
-        self._config_specs = config_specs
-        self._parsed_values = None
+        """TODO: Implement this function"""
+        super().__init__(priority)
+        self.config_specs = config_specs
+        self.parsed_args = None
 
     def parse_config(self):
-        return self._parsed_values
+        """TODO: Implement this function"""
+        if self.parsed_args is None:
+            return {}
+        
+        config_values = {}
+        for config_name, config_spec in self.config_specs.items():
+            arg_name = self._config_name_to_arg_name(config_name)
+            # Remove the -- prefix to get the attribute name in the namespace
+            attr_name = arg_name[2:].replace('-', '_')
+            
+            if hasattr(self.parsed_args, attr_name):
+                value = getattr(self.parsed_args, attr_name)
+                if value is not None:
+                    config_values[config_name] = value
+                    
+        return config_values
 
     def add_configs_to_argparse_parser(self, argparse_parser):
         """
         Add arguments to an :class:`argparse.ArgumentParser` for config items.
         """
-        for spec in self._config_specs:
-            arg_name = self._config_name_to_arg_name(spec.name)
-            kwargs = {
-                "help": spec.help,
-                "default": [],
-            }
-            if spec.nargs == 0:
-                kwargs["action"] = "append_const"
-            else:
-                kwargs["action"] = "append"
-
-            if spec.nargs is not None and spec.nargs not in (0, 1):
-                kwargs["nargs"] = spec.nargs
-
-            if spec.nargs in ("?", 0):
-                kwargs["const"] = MENTIONED_WITHOUT_VALUE
-
+        """TODO: Implement this function"""
+        for config_name, config_spec in self.config_specs.items():
+            arg_name = self._config_name_to_arg_name(config_name)
+            
+            # Create a copy of config_spec kwargs, excluding 'name' if present
+            kwargs = {k: v for k, v in config_spec.items() if k != 'name'}
+            
             argparse_parser.add_argument(arg_name, **kwargs)
 
     def notify_parsed_args(self, argparse_namespace):
@@ -571,18 +577,13 @@ class ArgparseSource(Source):
         Notify the :class:`ArgparseSource` of the :class:`argparse.Namespace`
         object returned by :meth:`argparse.ArgumentParser.parse_args`.
         """
-        ns = Namespace()
-        for spec in self._config_specs:
-            if not hasattr(argparse_namespace, spec.name):
-                continue
-            values = getattr(argparse_namespace, spec.name)
-            if values:
-                setattr(ns, spec.name, values)
-        self._parsed_values = ns
+        """TODO: Implement this function"""
+        self.parsed_args = argparse_namespace
 
     @staticmethod
     def _config_name_to_arg_name(config_name):
-        return f"--{config_name.replace('_', '-')}"
+        """TODO: Implement this function"""
+        return '--' + config_name.replace('_', '-')
 
 
 class SimpleArgparseSource(Source):
