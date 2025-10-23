@@ -544,9 +544,6 @@ class ArgparseSource(Source):
         return self._parsed_values
 
     def add_configs_to_argparse_parser(self, argparse_parser):
-        """
-        Add arguments to an :class:`argparse.ArgumentParser` for config items.
-        """
         for spec in self._config_specs:
             arg_name = self._config_name_to_arg_name(spec.name)
             kwargs = {
@@ -565,6 +562,9 @@ class ArgparseSource(Source):
                 kwargs["const"] = MENTIONED_WITHOUT_VALUE
 
             argparse_parser.add_argument(arg_name, **kwargs)
+        """
+        Add arguments to an :class:`argparse.ArgumentParser` for config items.
+        """
 
     def notify_parsed_args(self, argparse_namespace):
         """
