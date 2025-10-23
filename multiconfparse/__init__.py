@@ -749,7 +749,7 @@ class JsonSource(Source):
         priority=0,
     ):
         super().__init__(priority=priority)
-        if path and fileobj:
+        if fileobj and path:
             raise ValueError(
                 "JsonSource's 'path' and 'fileobj' options were both "
                 "specified but only one is expected"
