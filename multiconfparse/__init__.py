@@ -540,9 +540,6 @@ class ArgparseSource(Source):
         self._config_specs = config_specs
         self._parsed_values = None
 
-    def parse_config(self):
-        return self._parsed_values
-
     def add_configs_to_argparse_parser(self, argparse_parser):
         """
         Add arguments to an :class:`argparse.ArgumentParser` for config items.
