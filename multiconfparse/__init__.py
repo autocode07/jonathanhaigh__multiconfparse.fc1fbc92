@@ -428,17 +428,6 @@ class EnvironmentSource(Source):
       shell). See the :mod:`shlex` documentation for full details.
     """
 
-    def __init__(
-        self, config_specs, none_values=None, priority=10, env_var_prefix="",
-    ):
-        super().__init__(priority=priority)
-        self._config_specs = config_specs
-
-        if none_values is None:
-            none_values = [""]
-        self._none_values = none_values
-        self._env_var_prefix = env_var_prefix
-
     def parse_config(self):
         ns = Namespace()
         for spec in self._config_specs:
@@ -466,6 +455,17 @@ class EnvironmentSource(Source):
 
     def _config_name_to_env_name(self, config_name):
         return f"{self._env_var_prefix}{config_name.upper()}"
+
+    def __init__(
+        self, config_specs, none_values=None, priority=10, env_var_prefix="",
+    ):
+        super().__init__(priority=priority)
+        self._config_specs = config_specs
+
+        if none_values is None:
+            none_values = [""]
+        self._none_values = none_values
+        self._env_var_prefix = env_var_prefix
 
 
 class ArgparseSource(Source):
